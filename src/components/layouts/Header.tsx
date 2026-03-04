@@ -120,11 +120,11 @@ export function Header() {
           {user && profile ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="hover:bg-accent transition-all duration-200 hover:scale-110">
                   <User className="h-5 w-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="shadow-lg">
                 <DropdownMenuLabel>
                   <div className="flex flex-col">
                     <span>{String(profile.username || 'User')}</span>
@@ -132,22 +132,22 @@ export function Header() {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate('/dashboard')}>
+                <DropdownMenuItem onClick={() => navigate('/dashboard')} className="cursor-pointer hover:bg-accent transition-colors duration-200">
                   <LayoutDashboard className="mr-2 h-4 w-4" />
                   Dashboard
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate('/travel-account-book')}>
+                <DropdownMenuItem onClick={() => navigate('/travel-account-book')} className="cursor-pointer hover:bg-accent transition-colors duration-200">
                   <ShoppingBag className="mr-2 h-4 w-4" />
                   Account Book
                 </DropdownMenuItem>
                 {profile.role === 'admin' && (
-                  <DropdownMenuItem onClick={() => navigate('/admin')}>
+                  <DropdownMenuItem onClick={() => navigate('/admin')} className="cursor-pointer hover:bg-accent transition-colors duration-200">
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     Admin Panel
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut}>
+                <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer hover:bg-destructive hover:text-destructive-foreground transition-colors duration-200">
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign Out
                 </DropdownMenuItem>
@@ -155,10 +155,10 @@ export function Header() {
             </DropdownMenu>
           ) : (
             <div className="hidden lg:flex items-center gap-2">
-              <Button variant="ghost" onClick={() => navigate('/login')}>
+              <Button variant="ghost" onClick={() => navigate('/login')} className="hover:bg-accent transition-all duration-200">
                 Sign In
               </Button>
-              <Button onClick={() => navigate('/register')}>
+              <Button onClick={() => navigate('/register')} className="shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105">
                 Get Started
               </Button>
             </div>
@@ -167,20 +167,20 @@ export function Header() {
           {/* Mobile Menu */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild className="lg:hidden">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="hover:bg-accent transition-all duration-200">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-80">
+            <SheetContent side="right" className="w-80 shadow-2xl">
               <div className="flex flex-col gap-4 mt-8">
                 {/* AI Companion - Mobile */}
                 <Button
                   asChild
-                  className="w-full gap-2 bg-gradient-to-r from-primary via-primary to-secondary hover:from-primary/90 hover:via-primary/90 hover:to-secondary/90 shadow-lg"
+                  className="w-full gap-2 bg-gradient-to-r from-primary via-primary to-secondary hover:from-primary/90 hover:via-primary/90 hover:to-secondary/90 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <Link to="/travel-companion">
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-4 w-4 animate-pulse" />
                     AI Companion
                   </Link>
                 </Button>
@@ -189,12 +189,15 @@ export function Header() {
                   <p className="text-xs font-semibold text-muted-foreground mb-2 px-2">EXPLORE</p>
                   {exploreMenuItems.map((item) => {
                     const Icon = item.icon;
+                    const active = isActive(item.path);
                     return (
                       <Button
                         key={item.path}
-                        variant={isActive(item.path) ? 'default' : 'ghost'}
+                        variant={active ? 'default' : 'ghost'}
                         asChild
-                        className="w-full justify-start gap-2"
+                        className={`w-full justify-start gap-2 transition-all duration-200 ${
+                          !active ? 'hover:bg-accent hover:translate-x-1' : ''
+                        }`}
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <Link to={item.path}>
@@ -210,12 +213,15 @@ export function Header() {
                   <p className="text-xs font-semibold text-muted-foreground mb-2 px-2">MAIN</p>
                   {primaryNavItems.map((item) => {
                     const Icon = item.icon;
+                    const active = isActive(item.path);
                     return (
                       <Button
                         key={item.path}
-                        variant={isActive(item.path) ? 'default' : 'ghost'}
+                        variant={active ? 'default' : 'ghost'}
                         asChild
-                        className="w-full justify-start gap-2"
+                        className={`w-full justify-start gap-2 transition-all duration-200 ${
+                          !active ? 'hover:bg-accent hover:translate-x-1' : ''
+                        }`}
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <Link to={item.path}>
@@ -233,7 +239,7 @@ export function Header() {
                     <Button
                       variant="ghost"
                       asChild
-                      className="w-full justify-start gap-2"
+                      className="w-full justify-start gap-2 hover:bg-accent hover:translate-x-1 transition-all duration-200"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <Link to="/dashboard">
@@ -244,7 +250,7 @@ export function Header() {
                     <Button
                       variant="ghost"
                       asChild
-                      className="w-full justify-start gap-2"
+                      className="w-full justify-start gap-2 hover:bg-accent hover:translate-x-1 transition-all duration-200"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <Link to="/travel-account-book">
@@ -254,7 +260,7 @@ export function Header() {
                     </Button>
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2"
+                      className="w-full justify-start gap-2 hover:bg-destructive hover:text-destructive-foreground transition-all duration-200"
                       onClick={() => {
                         handleSignOut();
                         setMobileMenuOpen(false);
@@ -268,10 +274,10 @@ export function Header() {
 
                 {!user && (
                   <div className="border-t pt-4">
-                    <Button variant="ghost" onClick={() => navigate('/login')} className="w-full justify-start">
+                    <Button variant="ghost" onClick={() => navigate('/login')} className="w-full justify-start hover:bg-accent transition-all duration-200">
                       Sign In
                     </Button>
-                    <Button onClick={() => navigate('/register')} className="w-full justify-start">
+                    <Button onClick={() => navigate('/register')} className="w-full justify-start shadow-md hover:shadow-lg transition-all duration-200">
                       Get Started
                     </Button>
                   </div>
